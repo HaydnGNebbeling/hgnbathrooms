@@ -5,6 +5,10 @@ on:
     - cron: '0 8 * * 1'  # Every Monday at 8am UTC
   workflow_dispatch:       # Allow manual trigger
 
+permissions:
+  contents: read
+  issues: write   # lets the audit post its weekly report as an issue
+
 jobs:
   seo-audit:
     runs-on: ubuntu-latest
