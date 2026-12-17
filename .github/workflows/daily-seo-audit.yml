@@ -1,0 +1,27 @@
+name: Daily SEO & AI search check
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # every day, 6am UK time in winter (7am in summer)
+  workflow_dispatch:       # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  issues: write            # keeps one "SEO & AI search check" issue up to date
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the live site
+        run: node .github/scripts/seo-geo-audit.mjs
+        env:
+          SITE_URL: https://hgnbathrooms.co.uk
+          GA4_ID: G-BWXRPFK6GN
+          SITE_NAME: HGN Bathrooms
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
